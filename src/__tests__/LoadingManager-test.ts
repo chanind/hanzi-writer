@@ -96,6 +96,18 @@ describe('LoadingManager', () => {
       expect(failureReason).toBe('everything is terrible');
     });
 
+    it('rejects the loading promise when a synchronous loader throws', async () => {
+      const error = new Error('Missing character');
+      const manager = new LoadingManager({
+        charDataLoader: () => {
+          throw error;
+        },
+      });
+      await expect(manager.loadCharData('人')).rejects.toBe(error);
+      expect(manager.loadingFailed).toBe(true);
+      expect(manager._isLoading).toBe(false);
+    });
+
     it('debounces if multiple loads are called at the same time', async () => {
       const onLoadCharDataSuccess = jest.fn();
       const onCompleteFns: Array<(arg: any) => void> = [];

@@ -31,11 +31,17 @@ export default class LoadingManager {
       }
     };
 
-    const returnedData = this._options.charDataLoader(
-      char,
-      wrappedResolve,
-      wrappedReject,
-    );
+    let returnedData;
+    try {
+      returnedData = this._options.charDataLoader(
+        char,
+        wrappedResolve,
+        wrappedReject,
+      );
+    } catch (error) {
+      wrappedReject(error);
+      return;
+    }
 
     if (returnedData) {
       if ('then' in returnedData) {

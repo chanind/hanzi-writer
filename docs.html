@@ -73,7 +73,7 @@ js: docs.js
       <p>
         The simplest option is to load the Hanzi Writer JS directly from the jsdelivr CDN. Just put the following in the head of your webpage:
         {% highlight html %}
-<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
         {% endhighlight %}
       </p>
       <p>
@@ -436,7 +436,7 @@ writer.quiz();
 
       <h2 id="integrating-quizzes-link">Integrating Quizzes</h2>
       <p>
-        Quizzes on their own are good practice, but they become really poweful when they interact with the rest of your code. The <code>quiz()</code> method can be passed callbacks that you can use to run code when events happen in the quiz, like getting a stroke right or wrong, or the quiz finishing. The callbacks are called <code>onCorrectStroke</code>, <code>onMistake</code> and <code>onComplete</code>. These callbacks get passed an object containing info about the current state of the quiz. Below is an example of how you can integrate these callbacks:
+        Quizzes on their own are good practice, but they become really powerful when they interact with the rest of your code. The <code>quiz()</code> method can be passed callbacks that you can use to run code when events happen in the quiz, like getting a stroke right or wrong, or the quiz finishing. The callbacks are called <code>onCorrectStroke</code>, <code>onMistake</code> and <code>onComplete</code>. These callbacks get passed an object containing info about the current state of the quiz. Below is an example of how you can integrate these callbacks:
         {% highlight javascript %}
 var writer = HanziWriter.create('character-target-div', '码', {
   width: 150,
@@ -554,10 +554,10 @@ writer.quiz({
 
       <p>
         Hanzi Writer needs to load stroke rendering data in order to draw characters. By default Hanzi Writer
-        will load this data from the <a href="https://www.jsdelivr.com/package/npm/hanzi-writer-data">jsdelivr CDN</a> using ajax. This is probably fine for embedding Hanzi Writer into a website, but depending on how you're using Hanzi Writer there may be better ways to load character data. For example, if you're buidling a mobile app and want to embed Hanzi Writer into the app it's best to load character data locally so that character data is loaded instantly and without needing an internet connection.
+        will load this data from the <a href="https://www.jsdelivr.com/package/npm/hanzi-writer-data">jsdelivr CDN</a> using ajax. This is probably fine for embedding Hanzi Writer into a website, but depending on how you're using Hanzi Writer there may be better ways to load character data. For example, if you're building a mobile app and want to embed Hanzi Writer into the app it's best to load character data locally so that character data is loaded instantly and without needing an internet connection.
       </p>
       <p>
-        There is a sister repo called <a href="https://github.com/chanind/hanzi-writer-data">hanzi-writer-data</a> which contains the data for each individual character as a separate JSON file. You can host these files from your server and load them via AJAX inside of Hanzi Writer however you see fit. This data can also be loaded via NPM to include individual character data in your JS. Loading character data is way is accomplished via passing a custom closure to the <i>charDataLoader</i> option. An example is shown below using jQuery:
+        There is a sister repo called <a href="https://github.com/chanind/hanzi-writer-data">hanzi-writer-data</a> which contains the data for each individual character as a separate JSON file. You can host these files from your server and load them via AJAX inside of Hanzi Writer however you see fit. This data can also be loaded via NPM to include individual character data in your JS. Loading character data this way is accomplished by passing a custom closure to the <i>charDataLoader</i> option. An example is shown below using jQuery:
       </p>
 
       {% highlight javascript %}
@@ -615,7 +615,7 @@ var writer = HanziWriter.create('target', '人', {
         You can load character data from the Hanzi writer CDN using the static method <code>HanziWriter.loadCharacterData(character, options = {})</code>. This method will return a promise containing the loaded data for the character, but you can also pass <code>onLoadCharDataSuccess</code> and <code>onLoadCharDataError</code> callbacks as options if you prefer. The character data that's loaded will be the same as what's in the <a href="https://github.com/chanind/hanzi-writer-data/tree/master/data">hanzi-writer-data</a> repo, which are all parsed out from <a href="https://github.com/skishore/makemeahanzi">makemeahanzi</a>.
       </p>
       <p>
-        The trickest part about rendering the SVG paths for Hanzi writer data is that the characters must be transformed to appear on the screen at the desired size, usually in a <code>&lt;g&gt;</code> tag. For example, to render the SVG for a character at size 128 x 128, the SVG would look something like this:
+        The trickiest part about rendering the SVG paths for Hanzi writer data is that the characters must be transformed to appear on the screen at the desired size, usually in a <code>&lt;g&gt;</code> tag. For example, to render the SVG for a character at size 128 x 128, the SVG would look something like this:
       </p>
 
       {% highlight html %}
@@ -832,7 +832,7 @@ var writer = HanziWriter.create('grid-background-target', '酷', {
           <li><code>height:</code> number. height of the canvas in px.</li>
           <li><code>padding:</code> number, default 20. padding between the character and edge of the canvas in px.</li>
           <li><code>strokeAnimationSpeed:</code> number, default 1. Speed at which to draw each stroke, must be greater than 0. Increase this number to draw strokes faster, decrease to draw strokes slower.</li>
-          <li><code>strokeHighlightSpeed:</code> number, default 2. Speed at which to highlight each stroke when givings hints in a quiz, must be greater than 0. Increase this number to highlight faster, decrease to highlight slower.</li>
+          <li><code>strokeHighlightSpeed:</code> number, default 2. Speed at which to highlight each stroke when giving hints in a quiz, must be greater than 0. Increase this number to highlight faster, decrease to highlight slower.</li>
           <li><code>strokeFadeDuration:</code> number, default 400. Time in milliseconds to transition between showing and hiding strokes when calling <code>writer.show()</code> and <code>writer.hide()</code></li>
           <li><code>delayBetweenStrokes:</code> number, default 1000. Time in milliseconds between each stroke when animating.</li>
           <li><code>delayBetweenLoops:</code> number, default 2000. Time in milliseconds between each animation loop when looping animations.</li>
@@ -848,7 +848,7 @@ var writer = HanziWriter.create('grid-background-target', '酷', {
           <li><code>acceptBackwardsStrokes:</code> boolean, default false. Allow stroke to be drawn backwards during quizzing. This can also be set when creating a quiz.</li>
           <li><code>highlightOnComplete:</code> boolean, default true. Controls whether a quiz briefly highlights the character when the user finishes drawing the whole character. This can also be set when creating a quiz.</li>
           <li><code>highlightCompleteColor:</code> hex string, default null. The color to use when highlighting the character on complete in quizzes. If not set, <code>highlightColor</code> will be used instead. Only relevant if <code>highlightOnComplete</code> is <code>true</code>.</li>
-          <li><code>charDataLoader:</code> function. Custom function to load charater data. See the section on <a href="#loading-character-data-link">Loading character data</a> for more info on usage.</li>
+          <li><code>charDataLoader:</code> function. Custom function to load character data. See the section on <a href="#loading-character-data-link">Loading character data</a> for more info on usage.</li>
           <li><code>onLoadCharDataSuccess:</code> function. Callback for when character data is loaded successfully. This function is called with the data that was loaded. This can be used to implement a loading spinner.</li>
           <li><code>onLoadCharDataError:</code> function. Callback for when character data loading fails. This function is passed whatever the failure reason is from <i>charDataLoader</i>.</li>
           <li><code>renderer:</code> string, default 'svg'. Set this to 'canvas' to render using a 2d canvas instead of SVG. May have better performance on some devices.</li>
@@ -1046,7 +1046,7 @@ var writer = HanziWriter.create('grid-background-target', '酷', {
           <li><code>height:</code> number. height of the canvas in px.</li>
           <li><code>padding:</code> number, default 20. padding between the character and edge of the canvas in px.</li>
           <li><code>strokeAnimationSpeed:</code> number, default 1. Speed at which to draw each stroke, must be greater than 0. Increase this number to draw strokes faster, decrease to draw strokes slower.</li>
-          <li><code>strokeHighlightSpeed:</code> number, default 2. Speed at which to highlight each stroke when givings hints in a quiz, must be greater than 0. Increase this number to highlight faster, decrease to highlight slower.</li>
+          <li><code>strokeHighlightSpeed:</code> number, default 2. Speed at which to highlight each stroke when giving hints in a quiz, must be greater than 0. Increase this number to highlight faster, decrease to highlight slower.</li>
           <li><code>strokeFadeDuration:</code> number, default 400. Time in milliseconds to transition between showing and hiding strokes when calling <code>writer.show()</code> and <code>writer.hide()</code></li>
           <li><code>delayBetweenStrokes:</code> number, default 1000. Time in milliseconds between each stroke when animating.</li>
           <li><code>delayBetweenLoops:</code> number, default 2000. Time in milliseconds between each animation loop when looping animations.</li>
@@ -1062,7 +1062,7 @@ var writer = HanziWriter.create('grid-background-target', '酷', {
           <li><code>acceptBackwardsStrokes:</code> boolean, default false. Allow stroke to be drawn backwards during quizzing. This can also be set when creating a quiz.</li>
           <li><code>highlightOnComplete:</code> boolean, default true. Controls whether a quiz briefly highlights the character when the user finishes drawing the whole character. This can also be set when creating a quiz.</li>
           <li><code>highlightCompleteColor:</code> hex string, default null. The color to use when highlighting the character on complete in quizzes. If not set, <code>highlightColor</code> will be used instead. Only relevant if <code>highlightOnComplete</code> is <code>true</code>.</li>
-          <li><code>charDataLoader:</code> function. Custom function to load charater data. See the section on <a href="#loading-character-data-link">Loading character data</a> for more info on usage.</li>
+          <li><code>charDataLoader:</code> function. Custom function to load character data. See the section on <a href="#loading-character-data-link">Loading character data</a> for more info on usage.</li>
           <li><code>onLoadCharDataSuccess:</code> function. Callback for when character data is loaded successfully. This function is called with the data that was loaded. This can be used to implement a loading spinner.</li>
           <li><code>onLoadCharDataError:</code> function. Callback for when character data loading fails. This function is passed whatever the failure reason is from <i>charDataLoader</i>.</li>
           <li><code>renderer:</code> string, default 'svg'. Set this to 'canvas' to render using a 2d canvas instead of SVG. May have better performance on some devices.</li>
@@ -1078,7 +1078,7 @@ var writer = HanziWriter.create('grid-background-target', '酷', {
       <p>
         <code>options</code> object containing additional configuration options. Full options available include:
         <ul>
-          <li><code>charDataLoader:</code> function. Custom function to load charater data. See the section on <a href="#loading-character-data-link">Loading character data</a> for more info on usage.</li>
+          <li><code>charDataLoader:</code> function. Custom function to load character data. See the section on <a href="#loading-character-data-link">Loading character data</a> for more info on usage.</li>
           <li><code>onLoadCharDataSuccess:</code> function. Callback for when character data is loaded successfully. This function is passed the data that was loaded</li>
           <li><code>onLoadCharDataError:</code> function. Callback for when character data loading fails. This function is passed whatever the failure reason is from <i>charDataLoader</i>.</li>
         </ul>

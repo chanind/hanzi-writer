@@ -73,7 +73,7 @@ js: ../docs.js
       <p>
         最简单选项是直接从 jsdelivr CDN 加载 Hanzi Writer JS 。只需将以下内容放入你的网页的头部:
         {% highlight html %}
-<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.0/dist/hanzi-writer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
         {% endhighlight %}
       </p>
       <p>
@@ -1248,12 +1248,9 @@ var writer = HanziWriter.create('grid-background-target', '酷', {
           仅当<code>highlightOnComplete</code>为<code>true</code>时才相关。
         </li>
         <li><code>charDataLoader:</code> 函数。
-          Custom function to load charater data. See the section on
-          <a href="#loading-character-data-link">Loading character data</a>
-          for more info on usage.
-          自定义函数
+          自定义函数，用来加载字符数据。有关使用的更多信息，请参阅
           <a href="#loading-character-data-link">加载字符数据</a>
-          。 有关使用的更多信息，请参阅加载字符数据部分。
+          部分。
         </li>
         <li><code>onLoadCharDataSuccess:</code> 函数。
           成功加载字符数据时的回调。 使用已加载的数据调用此函数。 这可以用于实现加载微调器。
